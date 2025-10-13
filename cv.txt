@@ -1,0 +1,26 @@
+Mohamad Khaleel
+Phone: +962799531727 | Email: mohamadkhaleel.work@gmail.com | Linkedin: Mohamad Khaleel | GitHub: MohamadHKZ
+Education
+Jordan University of Science and Technology
+Bachelor's in computer science
+Experience
+Competitive programming
+-
+Jordan, Ramtha 10/2026
+Participated in local university programming contests and got good placements Solved more than 400 problems on codeforces, leetcode,cses,etc...
+Projects
+Driving and Vehicle License Department System
+link
+The biggest project I've done so far, focuses on OOP and modular design because the project have similar features but with different customizations for each feature, the project demonstrates very good understanding of OOP and separation of concerns. My main goal was to build the application to support maintenance and scalability in the future.
+Technologies used: C#, Windows forms, SQL server, ADO.net
+Bank System
+link
+This banking system lets you manage clients and users with options to add, view, update, delete, and search. It supports deposits, withdrawals, and role-based access control. Data is saved in text files and accessed through an easy-to-use console menu.
+And I also did make some projects using asp.net core and angular on my GitHub
+They are for learning purposes, but I used best practices in them as I could.
+Skills
+ALL PROJECTS
+Software engineering: Problem solving, data structures, algorithm design, modular design,OOP, unit testing...
+Backend: C#, C++, .NET Framework,ADO.net,SQL Server, ASP.NET Core
+Frontend: Windows Forms, HTML, CSS, Javascript,Angular
+Soft skills: critical thinking, attention to detail, self-learning, like to deep dive in details

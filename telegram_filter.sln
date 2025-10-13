@@ -1,0 +1,71 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.14.36414.22
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "telegram_listner", "telegram_listner\telegram_listner.csproj", "{E660E960-8FBB-813F-98A5-0DD45C035459}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "OpenRouterProvider", "AiProvider\OpenRouterProvider\OpenRouterProvider.csproj", "{FECFAD5C-6040-CB6B-5F78-A4FDC5C02266}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "AiProviderContracts", "AiProvider\AiProviderContracts\AiProviderContracts.csproj", "{4065E637-2D88-E447-5CA2-F3244258AF16}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "TelegramFilterUI", "TelegramFilterUI\TelegramFilterUI.csproj", "{A0837E35-76AB-434F-BC2C-F30031981BCC}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "BuisnessLayer", "BuisnessLayer\BuisnessLayer.csproj", "{8F5FBD89-7D48-42E9-A41C-0624F0890570}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "TelegramFilterServices", "TelegramFilterServices\TelegramFilterServices.csproj", "{DFF0F23F-4ABA-4F84-91B0-D01F9A01A576}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "TelegramListner", "TelegramListner", "{02EA681E-C7D8-13C7-8484-4AC65E1B71E8}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "TelegramFilter", "TelegramFilter", "{440C5E36-4DEC-4C3C-9581-179C79DFFB4E}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "AiProviders", "AiProviders", "{DC1EA6E5-03B4-4DED-B4D3-243DD1416078}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Buisness", "Buisness", "{D4FA4731-D573-4C8B-8B99-5A6B7CF28EFA}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{E660E960-8FBB-813F-98A5-0DD45C035459}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{E660E960-8FBB-813F-98A5-0DD45C035459}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{E660E960-8FBB-813F-98A5-0DD45C035459}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{E660E960-8FBB-813F-98A5-0DD45C035459}.Release|Any CPU.Build.0 = Release|Any CPU
+		{FECFAD5C-6040-CB6B-5F78-A4FDC5C02266}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{FECFAD5C-6040-CB6B-5F78-A4FDC5C02266}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{FECFAD5C-6040-CB6B-5F78-A4FDC5C02266}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{FECFAD5C-6040-CB6B-5F78-A4FDC5C02266}.Release|Any CPU.Build.0 = Release|Any CPU
+		{4065E637-2D88-E447-5CA2-F3244258AF16}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{4065E637-2D88-E447-5CA2-F3244258AF16}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{4065E637-2D88-E447-5CA2-F3244258AF16}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{4065E637-2D88-E447-5CA2-F3244258AF16}.Release|Any CPU.Build.0 = Release|Any CPU
+		{A0837E35-76AB-434F-BC2C-F30031981BCC}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{A0837E35-76AB-434F-BC2C-F30031981BCC}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{A0837E35-76AB-434F-BC2C-F30031981BCC}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{A0837E35-76AB-434F-BC2C-F30031981BCC}.Release|Any CPU.Build.0 = Release|Any CPU
+		{8F5FBD89-7D48-42E9-A41C-0624F0890570}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{8F5FBD89-7D48-42E9-A41C-0624F0890570}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{8F5FBD89-7D48-42E9-A41C-0624F0890570}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{8F5FBD89-7D48-42E9-A41C-0624F0890570}.Release|Any CPU.Build.0 = Release|Any CPU
+		{DFF0F23F-4ABA-4F84-91B0-D01F9A01A576}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{DFF0F23F-4ABA-4F84-91B0-D01F9A01A576}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{DFF0F23F-4ABA-4F84-91B0-D01F9A01A576}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{DFF0F23F-4ABA-4F84-91B0-D01F9A01A576}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(NestedProjects) = preSolution
+		{E660E960-8FBB-813F-98A5-0DD45C035459} = {02EA681E-C7D8-13C7-8484-4AC65E1B71E8}
+		{FECFAD5C-6040-CB6B-5F78-A4FDC5C02266} = {DC1EA6E5-03B4-4DED-B4D3-243DD1416078}
+		{4065E637-2D88-E447-5CA2-F3244258AF16} = {DC1EA6E5-03B4-4DED-B4D3-243DD1416078}
+		{A0837E35-76AB-434F-BC2C-F30031981BCC} = {440C5E36-4DEC-4C3C-9581-179C79DFFB4E}
+		{8F5FBD89-7D48-42E9-A41C-0624F0890570} = {D4FA4731-D573-4C8B-8B99-5A6B7CF28EFA}
+		{DFF0F23F-4ABA-4F84-91B0-D01F9A01A576} = {440C5E36-4DEC-4C3C-9581-179C79DFFB4E}
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {04357415-5BD4-4248-A334-04D7D2F7C81A}
+	EndGlobalSection
+EndGlobal
