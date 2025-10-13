@@ -42,6 +42,7 @@ namespace TelegramFilterServices
                 return false;
             }
 
+            result = result.Replace("```json", "").Replace("```", "").Trim();
             MatchResult? matchResult = JsonSerializer.Deserialize<MatchResult>(result);
             if (matchResult == null)
             {
@@ -53,7 +54,14 @@ namespace TelegramFilterServices
             {
                 try
                 {
-                    await _messagesService.ForwardMessage(message.FromId, message.ID, _messagesService.GetCurrentUser()?.id ?? -1);
+                    var linkResult = await _messagesService.GetMessageLink(message.FromId, message.ID);
+                    if (!linkResult.Success || string.IsNullOrWhiteSpace(linkResult.Data))
+                    {
+                        Console.WriteLine("error in getting the message link");
+                        return false;
+                    }
+                    string messageText = "check this job :\n" + linkResult.Data;
+                    await _messagesService.SendMessage(messageText, _messagesService.GetCurrentUser()?.id ?? -1);
                     return true;
                 }
                 catch (Exception ex)

@@ -102,6 +102,46 @@ namespace telegram_listner.Core
         }
 
         /// <summary>
+        /// Sends a text message to a specific chat or user.
+        /// </summary>
+        /// <param name="message_text">The text content of the message to send.</param>
+        /// <param name="to">The target peer (user, group, or channel) to send the message to.</param>
+        /// <returns>A task representing the asynchronous operation.</returns>
+        public async Task SendMessage(string message_text, InputPeer to)
+        {
+            await _client.Messages_SendMessage(to, message_text, Helpers.RandomLong());
+        }
+
+        /// <summary>
+        /// Retrieves a shareable link to a specific message in a Telegram channel.
+        /// </summary>
+        /// <param name="channel_id">The unique identifier of the channel containing the message.</param>
+        /// <param name="message_id">The unique identifier of the message to get the link for.</param>
+        /// <returns>
+        /// A task that represents the asynchronous operation.  
+        /// The task result contains the message link as a string.
+        /// </returns>
+        /// <exception cref="Exception">Thrown if the specified chat is not a channel.</exception>
+        public async Task<string> GetMessageLink(long channel_id, int message_id)
+        {
+            string link;
+            var chat = await GetChatByID(channel_id);
+            if (chat.DialogType == EnumDialogType.Channel.ToString())
+            {
+                var wrapper = chat as ChatWrapper;
+                var channel = wrapper?.chat as TL.Channel;
+                var messageInfo = await _client.Channels_ExportMessageLink(new InputChannel(channel_id, channel.access_hash), message_id);
+                link = messageInfo.link;
+            }
+            else
+            {
+                throw new Exception("Chat is not a channel");
+            }
+            return link;
+        }
+
+
+        /// <summary>
         /// Retrieves a chat by its unique ID.
         /// </summary>
         /// <param name="id">The unique chat ID.</param>

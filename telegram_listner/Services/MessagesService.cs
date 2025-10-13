@@ -52,5 +52,34 @@ namespace telegram_listner.Services
             }
         }
 
+        public async Task<OperationResult<object>> SendMessage(string messageText, long toId)
+        {
+            try
+            {
+                var toChatResult = await _chatsService.GetChatById(toId);
+                if (!toChatResult.Success)
+                    return NotOk<object>($"Destination chat with ID {toId} not found.");
+                await Account!.SendMessage(messageText, toChatResult.Data!.ToUnifiedInputPeer());
+                return Ok<object>(null);
+            }
+            catch (Exception ex)
+            {
+                return NotOk<object>(ex.Message);
+            }
+        }
+
+        public async Task<OperationResult<string>> GetMessageLink(long channelId, int messageId)
+        {
+            try
+            {
+                string link = await Account!.GetMessageLink(channelId, messageId);
+                return Ok(link);
+            }
+            catch (Exception ex)
+            {
+                return NotOk<string>(ex.Message);
+            }
+        }
+
     }
 }
