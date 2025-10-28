@@ -45,7 +45,8 @@ namespace telegram_listner.Core
         public static async Task<Account> Create(string phone_number, string api_id, string api_hash, Func<string> verficationCodeDelegate)
         {
             var account = new Account();
-            account._client = await Login.SignIn(phone_number, api_id, api_hash, verficationCodeDelegate);
+            Login login = new Login();
+            account._client = await login.SignIn(phone_number, api_id, api_hash, verficationCodeDelegate);
             account.CurrentUser = account._client.User;
             return account;
         }

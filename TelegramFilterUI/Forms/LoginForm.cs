@@ -9,6 +9,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
+using telegram_listner.DTOs;
 using telegram_listner.Services;
 using TelegramFilterServices;
 namespace TelegramFilterUI.Forms
@@ -37,14 +38,25 @@ namespace TelegramFilterUI.Forms
                 return;
             }
 
-            var task = _loginService!.Login(PhoneNumber, () =>
+            LoginResult task = await _loginService!.Login(PhoneNumber, () =>
             {
                 VerificationForm verificationForm = new VerificationForm();
                 verificationForm.ShowDialog();
                 string code = verificationForm.VerificationCode;
                 return code;
             });
-            await task;
+
+            if (!task.Success)
+            {
+                if (task.ErrorMessage == "PHONE_NUMBER_INVALID")
+                    MessageBox.Show($"Login failed: Phone Number Is Invalid\nPlease enter a valid phone number.", "Login Failed", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                else if (task.ErrorMessage == "PHONE_CODE_INVALID")
+                    MessageBox.Show($"Login failed: Phone code Is Invalid\nPlease try again.", "Login Failed", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                else
+                    MessageBox.Show($"Login failed: {task.ErrorMessage}\nPlease try again.", "Login Failed", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                return;
+            }
+
             this.Hide();
 
             var chats = await _chatsService!.GetAllChats();
